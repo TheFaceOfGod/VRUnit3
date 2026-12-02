@@ -1,6 +1,7 @@
+let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
 let scene;
 let truck;
-
+let snowflakes = [];
 window.addEventListener("DOMContentLoaded", function(){
   scene = document.querySelector("a-scene");
   truck = document.getElementById("truck");
@@ -14,6 +15,17 @@ window.addEventListener("DOMContentLoaded", function(){
   truck.addEventListener("click", function(){
     truck.demolish = true;
   })
+  //
+  for(let i = 0; i<100; i++){
+    let x = rnd(-25, 25);
+    let y = rnd(10, 30);
+    let z = rnd(-25, 25);
+    let s = new Snowflake(x, y, z);
+    snowflakes.push(s);
+  }
+
+
+
 
   loop();
 })
@@ -31,6 +43,10 @@ function loop(){
     }
     truck.setAttribute("position", {x:truck.x, y:truck.y, z:truck.z});
   }
-    
+  for(let i = 0; i<snowflakes.length; i++){
+    let s = snowflakes[i];
+    s.fall();
+
+  }
   window.requestAnimationFrame(loop);
 }
