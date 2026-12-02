@@ -13,7 +13,8 @@ window.addEventListener("DOMContentLoaded", function(){
 
   truck.addEventListener("click", function(){
     truck.demolish = true;
-  });
+  })
+  
   loop();
 })
 
