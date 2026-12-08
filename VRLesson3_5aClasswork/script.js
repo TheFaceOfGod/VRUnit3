@@ -9,7 +9,7 @@ window.addEventListener("DOMContentLoaded",function() {
   target2 = document.querySelector("#target2");
   ball = document.querySelector("#ball");
   ball.x = -1;
-  ball.dx = -0.2;
+  ball.dx = -0.1;
   
   setTimeout(loop,100);
 })
