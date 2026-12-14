@@ -27,6 +27,7 @@ function loop(){
 		if(dart && distance(block.obj, dart.obj) < 1){
 	    block.shot = true;
     }
+    block.shrink()
 	}
 
   if(dart){
