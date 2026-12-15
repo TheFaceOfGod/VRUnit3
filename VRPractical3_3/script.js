@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let wall, light, item, camera;
+let wall, light, item, camera, staticscreen;
 let arrayofwalls = [];
 let arrayofitems = [];
 let maze = [
@@ -64,6 +64,7 @@ window.addEventListener("DOMContentLoaded",function() {
   light = document.getElementById("light");
   item = document.getElementById("item");
   camera = document.querySelector("a-camera");
+  staticscreen = document.getElementById("staticscreen");
   for(let r = 0; r < maze.length; r++){
 
     let row = maze[r];
@@ -84,7 +85,7 @@ window.addEventListener("DOMContentLoaded",function() {
       }
     }
   }
-  loop();
+  setTimeout(loop,100);
 })
 function loop(){
   for(let i = 0; i < arrayofwalls.length; i++){
@@ -96,6 +97,7 @@ function loop(){
     if(distance(ITEM.obj, camera) < 0.8){
       camera.sendbacktospawn = true;
       console.log("touched");
+      staticscreen.happened = true;
     }
     if(ITEM.obj.object3D.position.x == 1 && ITEM.obj.object3D.position.z == 1){
       ITEM.remove;
@@ -107,7 +109,13 @@ function loop(){
     camera.object3D.position.z = 1;
     camera.sendbacktospawn = false;
   }
-
+  if(staticscreen.happened == true){
+    staticscreen.setAttribute("opacity", 1);
+    camera.object3D.position.x = 1;
+    camera.object3D.position.y = 1;
+    camera.object3D.position.z = 1;
+    setTimeout(undostatic, 1000);
+  }
 
 
   window.requestAnimationFrame(loop);
@@ -122,4 +130,8 @@ function distance(obj1,obj2){
 
   let d = Math.sqrt(Math.pow(x1-x2,2) + Math.pow(y1-y2,2) + Math.pow(z1-z2,2));
   return d;
+}
+function undostatic(){
+    staticscreen.happened = false;
+    staticscreen.setAttribute("opacity", 0);
 }
