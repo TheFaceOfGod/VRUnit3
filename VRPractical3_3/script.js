@@ -67,6 +67,7 @@ window.addEventListener("DOMContentLoaded",function() {
   camera = document.querySelector("a-camera");
   staticscreen = document.getElementById("staticscreen");
   door = document.getElementById("door");
+  let testdoor = new Door(-2, 1, -2);
   for(let r = 0; r < maze.length; r++){
 
     let row = maze[r];

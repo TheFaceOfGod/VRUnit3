@@ -6,7 +6,10 @@ class Door{
         this.ry = 90;
         this.dry = 1
 
-        this.obj = door.cloneNode(true);
+        this.obj = document.createElement("a-entity")
+        door = door.cloneNode()
+        door.setAttribute("position", {x:this.x, y:this.y, z:this.z+0.5})
+        this.obj.append(door)
         this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z})
         scene.append(this.obj)
         this.obj.addEventListener("click", ()=>{
