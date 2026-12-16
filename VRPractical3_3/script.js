@@ -1,7 +1,8 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let wall, light, item, camera, staticscreen;
+let wall, light, item, camera, staticscreen, door;
 let arrayofwalls = [];
 let arrayofitems = [];
+let arrayofdamndoor = [];
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "x--yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyx",
@@ -52,8 +53,8 @@ let maze = [
   "xyyyyyyyyyyyyyyyyyyyyyyy--yyyyyyyyyyyyyyyyyyyyyyyx",
   "xy--y--y--y--y--y--y--yy--yy--y--y--y--y--y--y--yx",
   "xy--y--y--y--y--y--y-y-y--yy--y--y--y--y--y--y-y-x",
-  "xyyyyyyyyyyyyyyyyyyyyyyy--yyyyyyyyyyyyyyyyyyyyyyyx",
-  "xxxxxxxxxxxxxxxxxxxxxxxx--xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xyyyyyyyyyyyyyyyyyyyyyyy-yyyyyyyyyyyyyyyyyyyyyyyyx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxAxxxxxxxxxxxxxxxxxxxxxxxxx",
 ];
 
 let scene;
@@ -65,6 +66,7 @@ window.addEventListener("DOMContentLoaded",function() {
   item = document.getElementById("item");
   camera = document.querySelector("a-camera");
   staticscreen = document.getElementById("staticscreen");
+  door = document.getElementById("door");
   for(let r = 0; r < maze.length; r++){
 
     let row = maze[r];
@@ -82,6 +84,10 @@ window.addEventListener("DOMContentLoaded",function() {
         new Light(c, 0, r)
         let ITEM = new Item(c, 0, r)
         arrayofitems.push(ITEM)
+      }
+      else if(cols[c] == "A"){
+        let DOOR = new Door(c, 5, r)
+        arrayofdamndoor.push(DOOR);
       }
     }
   }
@@ -116,7 +122,9 @@ function loop(){
     camera.object3D.position.z = 1;
     setTimeout(undostatic, 1000);
   }
-
+  for(let DOOR of arrayofdamndoor){
+    DOOR.open()
+  }
 
   window.requestAnimationFrame(loop);
 }
