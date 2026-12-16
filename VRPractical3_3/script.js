@@ -67,7 +67,6 @@ window.addEventListener("DOMContentLoaded",function() {
   camera = document.querySelector("a-camera");
   staticscreen = document.getElementById("staticscreen");
   door = document.getElementById("door");
-  let testdoor = new Door(-2, 1, -2);
   for(let r = 0; r < maze.length; r++){
 
     let row = maze[r];
@@ -87,7 +86,7 @@ window.addEventListener("DOMContentLoaded",function() {
         arrayofitems.push(ITEM)
       }
       else if(cols[c] == "A"){
-        let DOOR = new Door(c, 5, r)
+        let DOOR = new Door(c, 1, r)
         arrayofdamndoor.push(DOOR);
       }
     }
