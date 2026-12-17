@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let wall, light, item, camera, staticscreen, door;
+let wall, light, item, camera, staticscreen, door, button;
 let arrayofwalls = [];
 let arrayofitems = [];
 let arrayofdamndoor = [];
@@ -51,9 +51,9 @@ let maze = [
   "xy--y--y--y--y--y--y--yy--yy--y--y--y--y--y--y--yx",
   "xy--y--y--y--y--y--y-y-y--yy--y--y--y--y--y--y-y-x",
   "xyyyyyyyyyyyyyyyyyyyyyyy--yyyyyyyyyyyyyyyyyyyyyyyx",
-  "xy--y--y--y--y--y--y--yy--yy--y--y--y--y--y--y--yx",
-  "xy--y--y--y--y--y--y-y-y--yy--y--y--y--y--y--y-y-x",
-  "xyyyyyyyyyyyyyyyyyyyyyyy-yyyyyyyyyyyyyyyyyyyyyyyyx",
+  "xy--y--y--y--y--y--y--yy__yy--y--y--y--y--y--y--yx",
+  "xy--y--y--y--y--y--y-y-y__yy--y--y--y--y--y--y-y-x",
+  "xyyyyyyyyyyyyyyyyyyyyyyy_yyyyyyyyyyyyyyyyyyyyyyyyx",
   "xxxxxxxxxxxxxxxxxxxxxxxxAxxxxxxxxxxxxxxxxxxxxxxxxx",
 ];
 
@@ -67,8 +67,8 @@ window.addEventListener("DOMContentLoaded",function() {
   camera = document.querySelector("a-camera");
   staticscreen = document.getElementById("staticscreen");
   door = document.getElementById("door");
+  button = document.getElementById("button");
   for(let r = 0; r < maze.length; r++){
-
     let row = maze[r];
     let cols = row.split("");
 
@@ -88,15 +88,21 @@ window.addEventListener("DOMContentLoaded",function() {
       else if(cols[c] == "A"){
         let DOOR = new Door(c, 1, r)
         arrayofdamndoor.push(DOOR);
+        button.addEventListener("click", function(){
+          DOOR.opened = true;
+          console.log("opened");
+        })
       }
     }
   }
+  
+
   setTimeout(loop,100);
 })
 function loop(){
   for(let i = 0; i < arrayofwalls.length; i++){
     let W = arrayofwalls[i];
-    W.transparent();
+    // W.transparent();
   }
 
   for(let ITEM of arrayofitems){
@@ -106,7 +112,7 @@ function loop(){
       staticscreen.happened = true;
     }
     if(ITEM.obj.object3D.position.x == 1 && ITEM.obj.object3D.position.z == 1){
-      ITEM.remove;
+      ITEM.remove();
     }
   }
   if(camera.sendbacktospawn){

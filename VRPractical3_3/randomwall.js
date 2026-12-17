@@ -22,14 +22,14 @@ class RandomWall{
         if(this.exist == 2){
             scene.append(this.obj)
         }
-        this.obj.addEventListener("click", ()=>{
-            this.nomore = false;
-            console.log("clicked")
-        })
+        // this.obj.addEventListener("click", ()=>{
+        //     this.nomore = true;
+        //     console.log("clicked")
+        // })
     }
-    transparent(){
-        if(this.nomore){
-            this.obj.setAttribute("position", {x:this.x, y:-100, z:this.z})
-        }
-    }
+    // transparent(){
+    //     if(this.nomore){
+    //         this.obj.setAttribute("position", {x:this.x, y:-100, z:this.z})
+    //     }
+    // }
 }
