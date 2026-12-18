@@ -110,6 +110,7 @@ function loop(){
       camera.sendbacktospawn = true;
       console.log("touched");
       staticscreen.happened = true;
+      // window.location.reload()
     }
     if(ITEM.obj.object3D.position.x == 1 && ITEM.obj.object3D.position.z == 1){
       ITEM.remove();
