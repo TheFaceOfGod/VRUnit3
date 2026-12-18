@@ -18,7 +18,7 @@ class Door{
         if(this.opened == true){
             this.ry = this.ry + this.dry
             this.obj.setAttribute("rotation", {x:0, y:this.ry, z:0})
-            if(this.ry > 180){
+            if(this.ry > 170){
                 this.dry = 0;
             }
         }
