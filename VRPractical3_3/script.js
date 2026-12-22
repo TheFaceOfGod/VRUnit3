@@ -5,7 +5,7 @@ let arrayofitems = [];
 let arrayofdamndoor = [];
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "x--yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyx",
+  "x--yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy--x",
   "x---y--y--y--y--y--y--yy--yy--y--y--y--y--y--y--yx",
   "xy--y--y--y--y--y--y-y-y--yy--y--y--y--y--y--y-y-x",
   "xyyyyyyyyyyyyyyyyyyyyyyy--yyyyyyyyyyyyyyyyyyyyyyyx",
@@ -117,9 +117,22 @@ function loop(){
     }
   }
   if(camera.sendbacktospawn){
-    camera.object3D.position.x = 1;
-    camera.object3D.position.y = 1;
-    camera.object3D.position.z = 1;
+    let decider = rnd(1, 1000000000000)
+    if(decider > 500000000000){
+      camera.object3D.position.x = 1;
+      camera.object3D.position.y = 1;
+      camera.object3D.position.z = 1;
+    }
+    else if(decider < 500000000000){
+      camera.object3D.position.x = 48;
+      camera.object3D.position.y = 1;
+      camera.object3D.position.z = 1;
+    }
+    else if(decider == 500000000000){
+      camera.object3D.position.x = 24;
+      camera.object3D.position.y = 1;
+      camera.object3D.position.z = 49; 
+    }
     camera.sendbacktospawn = false;
   }
   if(staticscreen.happened == true){
