@@ -118,6 +118,7 @@ function loop(){
   }
   if(camera.sendbacktospawn){
     let decider = rnd(1, 1000000000000)
+    console.log(decider);
     if(decider > 500000000000){
       camera.object3D.position.x = 1;
       camera.object3D.position.y = 1;
